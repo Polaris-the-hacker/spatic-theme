@@ -1,0 +1,135 @@
+/* Sub2API 2.27.0 · load after src/style.css. Vue owns html.dark. */
+:root {
+  --sp-paper: #faf9f6;
+  --sp-panel: #ffffff;
+  --sp-wash: #f1f0ed;
+  --sp-line: #deddd8;
+  --sp-edge: #8b8983;
+  --sp-ink: #181817;
+  --sp-muted: #605f5b;
+  --sp-hover: #333331;
+  --sp-focus: #215ec3;
+  --sp-good: #116545;
+  --sp-warn: #864908;
+  --sp-bad: #ac293a;
+  --sp-mono: ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+  --sp-radius: 6px;
+  color-scheme: light;
+}
+html.dark {
+  --sp-paper: #0c0c0c;
+  --sp-panel: #151515;
+  --sp-wash: #212121;
+  --sp-line: #333333;
+  --sp-edge: #7b7b7b;
+  --sp-ink: #f5f4f1;
+  --sp-muted: #b0afab;
+  --sp-hover: #d5d4d0;
+  --sp-focus: #91baff;
+  --sp-good: #82d9ac;
+  --sp-warn: #f4bf73;
+  --sp-bad: #ff96a1;
+  color-scheme: dark;
+}
+html body, html .min-h-screen.bg-gray-50, html .min-h-screen.bg-gradient-to-br.from-gray-50 {
+  background: var(--sp-paper);
+  color: var(--sp-ink);
+}
+html body { font-variant-numeric: tabular-nums; accent-color: var(--sp-ink); }
+html ::selection { background: var(--sp-ink); color: var(--sp-panel); }
+html .min-h-screen > .bg-mesh-gradient,
+html .min-h-screen.from-gray-50 > .pointer-events-none > .blur-3xl { background: none; }
+html [data-testid="compact-home"] :is(header, footer),
+html :is(.card-header, .card-footer, .sidebar-header, .modal-header, .modal-footer, .dialog-header, .dialog-footer) {
+  border-color: var(--sp-line);
+}
+html [data-testid="compact-home"] :is(p, footer, nav .text-gray-500),
+html :is(.stat-label, .page-description, .input-hint, .sidebar-section-title, .empty-state-description) { color: var(--sp-muted); }
+html [data-testid="compact-home"] h1, html .page-title {
+  color: var(--sp-ink);
+  letter-spacing: -.035em;
+  font-weight: 650;
+}
+html [data-testid="compact-home"] img[src="/logo.svg"] { filter: grayscale(1); }
+html .min-h-screen.from-gray-50 .text-gradient { background: none; color: var(--sp-ink); -webkit-text-fill-color: currentColor; }
+html .min-h-screen.from-gray-50 .group.bg-white\/60,
+html body :is(.card, .card-hover, .glass-card, .card-glass, .stat-card, .table-container, .dropdown, .modal-content, .dialog-container) {
+  background: var(--sp-panel);
+  color: var(--sp-ink);
+  border: 1px solid var(--sp-line);
+  border-radius: 9px;
+  box-shadow: 0 1px 2px #00000008;
+}
+html body :is(.dropdown, .modal-content, .dialog-container) { box-shadow: 0 12px 36px #0002, 0 2px 6px #0001; }
+html body .card-hover:hover { border-color: var(--sp-edge); transform: none; }
+html body :is(.sidebar, header.glass) { background: var(--sp-panel); border-color: var(--sp-line); box-shadow: none; }
+html body :is(.sidebar-link, .dropdown-item, .btn-ghost, .tab) { color: var(--sp-muted); border-radius: var(--sp-radius); }
+html body :is(.sidebar-link, .dropdown-item, .btn-ghost, .btn-secondary, .tab):hover,
+html body :is(.badge-gray, .badge-primary, .stat-icon-primary, .tabs, .code, .code-block) {
+  background: var(--sp-wash);
+  color: var(--sp-ink);
+  border-radius: var(--sp-radius);
+}
+html body :is(.sidebar-link.sidebar-link-active, .tab.tab-active) {
+  background: var(--sp-wash);
+  color: var(--sp-ink);
+  font-weight: 600;
+  box-shadow: inset 2px 0 var(--sp-ink);
+}
+html body .tab.tab-active { background: var(--sp-panel); box-shadow: 0 0 0 1px var(--sp-line); }
+html body :is(.btn, .btn-primary, .btn-secondary, .input) { border-radius: var(--sp-radius); }
+html body :is(.btn-secondary, .input) {
+  background-color: var(--sp-panel);
+  color: var(--sp-ink);
+  border-color: var(--sp-edge);
+  box-shadow: none;
+}
+html body .input::placeholder { color: var(--sp-muted); }
+html body .input:focus { border-color: var(--sp-focus); box-shadow: none; }
+html body :is(.input-error, .input[aria-invalid="true"]) { border-color: var(--sp-bad); }
+html body .btn-primary, html [data-testid="compact-home"] :is(.bg-primary-600, .bg-gray-900) {
+  background: var(--sp-ink);
+  color: var(--sp-panel);
+  border-radius: var(--sp-radius);
+  box-shadow: none;
+  font-weight: 600;
+}
+html body .btn-primary:enabled:hover, html a.btn-primary:hover,
+html [data-testid="compact-home"] :is(.bg-primary-600, .bg-gray-900):hover { background: var(--sp-hover); }
+html body :is(.btn, .input):disabled { opacity: .55; cursor: not-allowed; }
+html body .switch-active, html body .progress-bar { background: var(--sp-ink); }
+html body .switch-active .switch-thumb { background: var(--sp-panel); }
+html body :is(.stat-value, .input-label, .modal-title) { color: var(--sp-ink); }
+html body :is(.stat-value, .stat-trend, code, pre, .code, .code-block, .font-mono, .tabular-nums, td.text-right) {
+  font-family: var(--sp-mono);
+  font-variant-numeric: tabular-nums slashed-zero;
+}
+html body .stat-value { letter-spacing: -.04em; font-weight: 600; }
+html body :is(.table-wrapper, .table) :is(thead, th) {
+  background-color: var(--sp-wash);
+  color: var(--sp-muted);
+  border-color: var(--sp-line);
+  letter-spacing: .025em;
+  box-shadow: none;
+}
+html body :is(.table-wrapper, .table) tbody { background-color: var(--sp-panel); color: var(--sp-ink); }
+html body :is(.table-wrapper, .table) :is(tr, td, tbody) { border-color: var(--sp-line); }
+html body .table td { color: var(--sp-ink); }
+html body :is(.table-wrapper, .table) tbody tr:not([aria-selected="true"]):hover { background-color: var(--sp-wash); }
+/* Keep semantic signals distinct, including teleported dialogs. */
+html body :is(.badge-success, .stat-trend-up) { color: var(--sp-good); }
+html body .badge-warning { color: var(--sp-warn); }
+html body :is(.badge-danger, .stat-trend-down, .input-error-text) { color: var(--sp-bad); }
+html body :is(.badge-success, .badge-warning, .badge-danger) {
+  background-color: var(--sp-panel);
+  background-color: color-mix(in srgb, currentColor 8%, var(--sp-panel));
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 24%, transparent);
+}
+html body :focus-visible, html body .input:focus {
+  outline: 2px solid var(--sp-focus) !important;
+  outline-offset: 3px !important;
+}
+@media (forced-colors: active) {
+  html body :focus-visible, html body .input:focus { outline-color: Highlight !important; }
+}

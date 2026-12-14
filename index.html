@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Spatic · 一念之间，万象初开。">
+<meta name="description" content="Spatic · 模型与价格、接入文档及访客工作台。">
 <title>Spatic</title>
 <script>try{if(localStorage.getItem('spatic-theme')==='light')document.documentElement.dataset.theme='light'}catch{}</script>
 <link rel="stylesheet" href="site.css">
@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="type.css"><link rel="stylesheet" href="space.css"></head>
 <body>
 <header><div class="wrap bar"><a class="signature" href="#home" aria-label="Spatic 首页"><svg width="0.56em" height="0.56em" viewBox="9 17 166 166" style="margin-left:-0.02em;margin-bottom:-0.01em" aria-hidden="true"><path d="M149.9 97 A58 58 0 1 0 149.9 103" fill="none" stroke="currentColor" stroke-width="56"></path><circle cx="96" cy="100" r="12" fill="currentColor"></circle></svg></a><nav id="nav"><a href="#models">模型</a><a href="#docs">文档</a></nav><div class="actions"><button id="theme" aria-label="切换主题"></button><button id="login">工作台</button><button id="menu" aria-controls="nav" aria-expanded="false" aria-label="导航菜单"></button></div></div></header>
-<main><div id="home" class="page"><canvas id="flow" aria-hidden="true"></canvas><div class="stage"><div class="intro"><h1 class="word" aria-label="spatic">spati<svg width="0.56em" height="0.56em" viewBox="9 17 166 166" style="margin-left:-0.02em;margin-bottom:-0.01em" aria-hidden="true"><path d="M149.9 97 A58 58 0 1 0 149.9 103" fill="none" stroke="currentColor" stroke-width="56"></path><circle cx="96" cy="100" r="12" fill="currentColor"></circle></svg></h1><p>一念之间　万象初开</p></div><a class="enter" href="#models">探索<span aria-hidden="true"></span></a><button id="motion" aria-label="暂停动画"></button></div></div>
+<main><div id="home" class="page"><canvas id="flow" aria-hidden="true"></canvas><div class="stage"><div class="intro"><h1 class="word" aria-label="spatic">spati<svg width="0.56em" height="0.56em" viewBox="9 17 166 166" style="margin-left:-0.02em;margin-bottom:-0.01em" aria-hidden="true"><path d="M149.9 97 A58 58 0 1 0 149.9 103" fill="none" stroke="currentColor" stroke-width="56"></path><circle cx="96" cy="100" r="12" fill="currentColor"></circle></svg></h1></div><a class="enter" href="#models">探索<span aria-hidden="true"></span></a><button id="motion" aria-label="暂停动画"></button></div></div>
 <section id="models" class="wrap page inner" hidden><h1>模型与价格</h1><p>参考价 · 每百万 Tokens（人民币）</p>
 <div class="filters"><input type="search" aria-label="搜索模型或厂商" placeholder="搜索模型或厂商" id="query"><select id="vendor" aria-label="厂商"><option value="">全部厂商</option></select><select id="cap" aria-label="能力"><option value="">全部能力</option><option>视觉</option><option>推理</option><option>编程</option><option>通用</option></select><select id="cost" aria-label="输入价格"><option value="">输入价格不限</option><option value="2">≤ ¥2</option><option value="10">≤ ¥10</option><option value="20">≤ ¥20</option></select><select id="order" aria-label="排序"><option value="">推荐排序</option><option value="3">输入价从低到高</option><option value="4">输出价从低到高</option></select></div>
 <div class="row"><span id="total" aria-live="polite"></span><button id="reset">重置筛选</button></div><div id="results"></div></section>

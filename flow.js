@@ -9,7 +9,7 @@
   const smooth = x => clamp(x) ** 2 * (3 - 2 * clamp(x));
   const pointer = {x: .5, y: .65, strength: 0};
   const target = {...pointer};
-  let w, h, compact, columns, rows, heights, sections, mask;
+  let w, h, compact, columns, rows, heights, depths, sections, mask, palette;
   let paused = reduced.matches, frame, last = 0, time = 0;
 
   // Keep the viewport and the button's two icon states independent of the hero layout.
@@ -65,12 +65,35 @@
     columns = Math.max(112, Math.ceil(w / 5));
     rows = compact ? 54 : 94;
     heights = new Float32Array(columns + 1);
+    depths = new Float32Array(columns + 1);
     sections = Array.from(heights, () => ({}));
+    palette = null;
     makeMask();
   }
 
+  // Mirror the light across the two sheets. Only a few fibres catch the warm reflection.
+  function inks(side, light) {
+    const wash = (colors) => {
+      const gradient = ctx.createLinearGradient(side < 0 ? w : 0, 0, side < 0 ? 0 : w, 0);
+      const stops = [0, .21, .38, .5, .64, .76, 1];
+      colors.forEach((color, i) => gradient.addColorStop(stops[i], color));
+      return gradient;
+    };
+    return {
+      mist: wash(light
+        ? ['#9daab2', '#627f96', '#355774', '#8193a1', '#637e91', '#405e78', '#92a1ac']
+        : ['#456185', '#799fc4', '#bad9ed', '#6587aa', '#507499', '#87b1d4', '#426184']),
+      rim: wash(light
+        ? ['#647e95', '#1d405e', '#45627b', '#254560', '#183952', '#48657e', '#7990a3']
+        : ['#749cbe', '#cae6fa', '#e3f3ff', '#9fbcd5', '#badcf3', '#93b9db', '#5d7fa4']),
+      gold: wash(light
+        ? ['#7891a4', '#355774', '#25465f', '#536578', '#79634b', '#314f68', '#8293a2']
+        : ['#7092b8', '#bedbf5', '#aacfe9', '#f4e6cd', '#f7c47d', '#b1cadc', '#597ca4'])
+    };
+  }
+
   // Each section projects a curved cross-section, rotating as it opens away from the slit.
-  function surface(side, color, pearl) {
+  function surface(side, colors) {
     const phase = time * .19 + side * 1.7;
     const lift = compact ? .77 : 1;
     for (let j = 0; j <= columns; j++) {
@@ -97,20 +120,22 @@
       const seed = .5 + .5 * sin(k * 73.81 + side * 4);
       const curl = 2.8 * a + .3 * a * a + .15 * sin(phase + a * 4);
       const sy = sin(curl), cy = cos(curl);
-      const bright = seed > .91;
-      const ink = bright ? pearl : color;
+      const bright = seed > .88;
+      const ink = k % 15 === 7 ? colors.gold : bright ? colors.rim : colors.mist;
       ctx.beginPath();
       for (let j = 0; j <= columns; j++) {
         const s = sections[j];
         const fold = sy * s.cos + cy * s.sin;
-        const y = h * (s.center + s.width * (.82 * a + .55 * fold));
+        const depth = cy * s.cos - sy * s.sin;
+        depths[j] = depth;
+        const y = h * (s.center + s.width * (.82 * a + .55 * fold) / (1 - .17 * depth));
         heights[j] = y;
         if (j === 0) ctx.moveTo(0, y);
         else ctx.lineTo(j * dx, y);
       }
       ctx.strokeStyle = ink;
       ctx.lineWidth = bright ? .85 : .55;
-      ctx.globalAlpha = (compact ? .72 : 1) * (.048 + seed * .086 + (bright ? .075 : 0));
+      ctx.globalAlpha = (compact ? .78 : 1) * (.036 + seed * .063 + (bright ? .065 : 0));
       ctx.stroke();
 
       // Interpolate on the actual fibre so light never detaches from a moving fold.
@@ -123,7 +148,9 @@
         const q = x / dx;
         const j = Math.floor(q);
         const y = heights[j] + (heights[j + 1] - heights[j]) * (q - j);
-        const r = radius * (.8 + .28 * cos(x * .018 - side * time * .55 + a * 5));
+        const depth = depths[j] + (depths[j + 1] - depths[j]) * (q - j);
+        const gleam = .5 + .5 * cos(x / w * 15 - side * time * .55 + a * 5);
+        const r = radius * (.86 + .46 * depth) * (.8 + .48 * gleam ** 3);
         ctx.moveTo(x + r, y);
         ctx.arc(x, y, r, 0, 2 * PI);
       }
@@ -141,9 +168,11 @@
   function paint() {
     ctx.clearRect(0, 0, w, h);
     const light = document.documentElement.dataset.theme === 'light';
-    const colors = light ? ['#36516e', '#655648', '#1a354d'] : ['#97bfe9', '#e1d8c6', '#f4f8ff'];
-    surface(-1, colors[0], colors[2]);
-    surface(1, colors[1], colors[2]);
+    if (!palette || palette.light !== light) {
+      palette = {light, back: inks(-1, light), front: inks(1, light)};
+    }
+    surface(-1, palette.back);
+    surface(1, palette.front);
     ctx.globalAlpha = 1;
     ctx.globalCompositeOperation = 'destination-in';
     ctx.drawImage(mask, 0, 0, w, h);

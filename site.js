@@ -134,7 +134,7 @@ console.log(response.choices[0].message.content);`,
       if (a.getAttribute('href') === '#' + page) a.setAttribute('aria-current','page');
       else a.removeAttribute('aria-current');
     });
-    document.title = `Spatic · ${{home:'一念之间',models:'模型与价格',docs:'接入文档'}[page]}`;
+    document.title = {home:'Spatic',models:'Spatic · 模型与价格',docs:'Spatic · 接入文档'}[page];
     if (page === 'docs' && models.some(m => m[2] === id)) {
       const select = $('#docs .example select');
       select.value = id;

@@ -1,0 +1,36 @@
+body:has(#home:not([hidden])) header .bar, #home .stage {
+  --accent: var(--ui-primary, var(--ivory));
+  --silver: var(--signal-muted, var(--fg));
+  color: var(--signal-text, var(--fg));
+  font-family: var(--font-sans, system-ui, sans-serif);
+}
+header .bar :is(a, button), #home :is(a, button) {
+  border-radius: var(--ui-radius, .375rem);
+  outline-offset: 4px;
+}
+header .bar :focus-visible, #home :focus-visible { outline: 2px solid var(--accent); }
+#home .word { color: color-mix(in srgb, var(--ivory) 72%, var(--signal-text, var(--ivory))); }
+@media (prefers-reduced-motion: no-preference) {
+  header .bar a, #home .enter { transition: color .24s ease, opacity .24s ease; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root), ::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+  ::view-transition-new(root) { animation: iris-reveal .66s cubic-bezier(.22,.68,.18,1) both; }
+  ::view-transition-group(root) { animation-duration: .66s; }
+}
+@keyframes iris-reveal {
+  from { clip-path: circle(0 at var(--origin)); }
+  to { clip-path: circle(var(--reach) at var(--origin)); }
+}
+.signature svg, .word svg {
+  margin-left: -.02em;
+  margin-bottom: -.01em;
+}
+
+body:has(#home:not([hidden])) header nav:not(:has(a[href])),
+header [hidden], #motion:not([aria-pressed]) {
+  display: none !important;
+}
